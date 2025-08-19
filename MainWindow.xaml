@@ -1,0 +1,450 @@
+﻿<Window x:Class="PI_Control.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ACS Stage Control"
+        WindowStartupLocation="CenterScreen"
+        Width="640"
+        Height="670">
+
+    <Grid Margin="16">
+        <!-- Define rows: Auto, Auto, * -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Connect / Enable -->
+        <StackPanel Orientation="Horizontal"
+                    Margin="0 0 0 12">
+            <!-- Simple spacing via child margins -->
+            <Button Content="Connect"
+                    Command="{Binding ConnectCommand}"
+                    Margin="0,0,8,0" />
+            <Button Content="Start Monitor"
+                    Command="{Binding StartMonitorCommand}"
+                    Margin="0,0,8,0" />
+            <Button Content="Commutate"
+                    Command="{Binding CommuitedCommand}"
+                    Margin="0,0,8,0" />
+            <Button Content="Enable Axes"
+                    Command="{Binding EnableAxesCommand}"
+                    Margin="0,0,8,0" />
+            <Button Content="Disable All"
+                    Command="{Binding DisableAllCommand}"
+                    Margin="0,0,8,0" />
+            <Button Content="Halt"
+                    Command="{Binding HaltAllCommand}"
+                    Margin="0,0,8,0" />
+
+            <TextBlock Text="Connected:"
+                       Margin="16,0,4,0"
+                       VerticalAlignment="Center" />
+            <Ellipse Width="12"
+                     Height="12"
+                     VerticalAlignment="Center">
+                <Ellipse.Style>
+                    <Style TargetType="Ellipse">
+                        <Setter Property="Fill"
+                                Value="Red" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsConnected}"
+                                         Value="True">
+                                <Setter Property="Fill"
+                                        Value="LimeGreen" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Ellipse.Style>
+            </Ellipse>
+        </StackPanel>
+
+        <!-- Live readouts -->
+        <Grid Grid.Row="1"
+              Margin="0 0 0 12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Margin="0 0 8 0">
+                <GroupBox.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Axis X (1)" />
+                        <!-- Enabled lamp bound to XEnabled -->
+                        <TextBlock Text="  Enabled:"
+                                   Margin="8,0,0,0" />
+                        <Ellipse Width="12"
+                                 Height="12"
+                                 Margin="6,0,0,0">
+                            <Ellipse.Style>
+                                <Style TargetType="Ellipse">
+                                    <Setter Property="Fill"
+                                            Value="Red" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding XEnabled}"
+                                                     Value="True">
+                                            <Setter Property="Fill"
+                                                    Value="LimeGreen" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Ellipse.Style>
+                        </Ellipse>
+                    </StackPanel>
+                </GroupBox.Header>
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="RPos:"
+                               Grid.Row="0" />
+                    <TextBlock Text="{Binding XRPos}"
+                               Grid.Row="0"
+                               Grid.Column="1" />
+                    <TextBlock Text="FPos:"
+                               Grid.Row="1" />
+                    <TextBlock Text="{Binding XFPos}"
+                               Grid.Row="1"
+                               Grid.Column="1" />
+                    <TextBlock Text="FVel:"
+                               Grid.Row="2" />
+                    <TextBlock Text="{Binding XFVel}"
+                               Grid.Row="2"
+                               Grid.Column="1" />
+                    <TextBlock Text="PE:"
+                               Grid.Row="3" />
+                    <TextBlock Text="{Binding XPE}"
+                               Grid.Row="3"
+                               Grid.Column="1" />
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Grid.Column="1"
+                      Margin="8 0 0 0">
+                <GroupBox.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Axis Y (0)" />
+                        <TextBlock Text="  Enabled:"
+                                   Margin="8,0,0,0" />
+                        <Ellipse Width="12"
+                                 Height="12"
+                                 Margin="6,0,0,0">
+                            <Ellipse.Style>
+                                <Style TargetType="Ellipse">
+                                    <Setter Property="Fill"
+                                            Value="Red" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding YEnabled}"
+                                                     Value="True">
+                                            <Setter Property="Fill"
+                                                    Value="LimeGreen" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Ellipse.Style>
+                        </Ellipse>
+                    </StackPanel>
+                </GroupBox.Header>
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="RPos:"
+                               Grid.Row="0" />
+                    <TextBlock Text="{Binding YRPos}"
+                               Grid.Row="0"
+                               Grid.Column="1" />
+                    <TextBlock Text="FPos:"
+                               Grid.Row="1" />
+                    <TextBlock Text="{Binding YFPos}"
+                               Grid.Row="1"
+                               Grid.Column="1" />
+                    <TextBlock Text="FVel:"
+                               Grid.Row="2" />
+                    <TextBlock Text="{Binding YFVel}"
+                               Grid.Row="2"
+                               Grid.Column="1" />
+                    <TextBlock Text="PE:"
+                               Grid.Row="3" />
+                    <TextBlock Text="{Binding YPE}"
+                               Grid.Row="3"
+                               Grid.Column="1" />
+                </Grid>
+            </GroupBox>
+        </Grid>
+
+        <!-- Controls -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Header="Move X">
+                <StackPanel Margin="8"
+                            Orientation="Horizontal">
+                    <TextBlock Text="Target:"
+                               VerticalAlignment="Center" />
+                    <TextBox Width="100"
+                             Margin="8,0,8,0"
+                             Text="{Binding TargetX, UpdateSourceTrigger=PropertyChanged}" />
+                    <!-- Move X Abs -->
+                    <Button Content="Move Abs"
+                            Margin="0,0,8,0"
+                            Command="{Binding MoveAbsXCommand}"
+                            IsEnabled="{Binding XEnabled}" />
+                    <Button Content="Zero X"
+                            Command="{Binding SetZeroXCommand}" />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Move Y"
+                      Grid.Column="1">
+                <StackPanel Margin="8"
+                            Orientation="Horizontal">
+                    <TextBlock Text="Target:"
+                               VerticalAlignment="Center" />
+                    <TextBox Width="100"
+                             Margin="8,0,8,0"
+                             Text="{Binding TargetY, UpdateSourceTrigger=PropertyChanged}" />
+                    <!-- Move Y Abs -->
+                    <Button Content="Move Abs"
+                            Margin="0,0,8,0"
+                            Command="{Binding MoveAbsYCommand}"
+                            IsEnabled="{Binding XEnabled}" />
+                    <Button Content="Zero Y"
+                            Command="{Binding SetZeroYCommand}" />
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+
+            </Grid.ColumnDefinitions>
+            <GroupBox Header="Jog X"
+                      Margin="0,8,0,0"
+                      Grid.Column="0">
+                <!-- Jog X -->
+                <StackPanel Orientation="Horizontal"
+                            Margin="4">
+                    <Button Content="X CCW"
+                            Width="70"
+                            IsEnabled="{Binding XEnabled}"
+                            PreviewMouseLeftButtonDown="BtnX_CCW_Down"
+                            PreviewMouseLeftButtonUp="BtnX_MouseUp"
+                            MouseLeave="BtnX_MouseUp"
+                            LostMouseCapture="BtnX_MouseUp" />
+                    <Button Content="Stop"
+                            Width="60"
+                            Margin="4,0"
+                            Click="BtnX_Stop_Click" />
+                    <Button Content="X CW"
+                            Width="70"
+                            IsEnabled="{Binding YEnabled}"
+                            PreviewMouseLeftButtonDown="BtnX_CW_Down"
+                            PreviewMouseLeftButtonUp="BtnX_MouseUp"
+                            MouseLeave="BtnX_MouseUp"
+                            LostMouseCapture="BtnX_MouseUp" />
+                </StackPanel>
+            </GroupBox>
+            <GroupBox Header="Jog Y"
+                      Margin="0,8,0,0"
+                      Grid.Column="1">
+                <!-- Jog Y -->
+                <StackPanel Orientation="Horizontal"
+                            Margin="4">
+                    <Button Content="Y CCW"
+                            Width="70"
+                            IsEnabled="{Binding YEnabled}"
+                            PreviewMouseLeftButtonDown="BtnY_CCW_Down"
+                            PreviewMouseLeftButtonUp="BtnY_MouseUp"
+                            MouseLeave="BtnY_MouseUp"
+                            LostMouseCapture="BtnY_MouseUp" />
+                    <Button Content="Stop"
+                            Width="60"
+                            Margin="4,0"
+                            Click="BtnY_Stop_Click" />
+                    <Button Content="Y CW"
+                            Width="70"
+                            IsEnabled="{Binding YEnabled}"
+                            PreviewMouseLeftButtonDown="BtnY_CW_Down"
+                            PreviewMouseLeftButtonUp="BtnY_MouseUp"
+                            MouseLeave="BtnY_MouseUp"
+                            LostMouseCapture="BtnY_MouseUp" />
+                </StackPanel>
+            </GroupBox>
+
+        </Grid>
+        <StackPanel Grid.Row="3"
+                    Margin="0,8,0,8"
+                    Orientation="Vertical">
+
+            <!-- Arrive status -->
+            <GroupBox Header="Arrive Status"
+                      Margin="0,0,0,8">
+                <DockPanel Margin="8">
+                    <TextBlock Text="{Binding LastArrivedNote}"
+                               VerticalAlignment="Center" />
+                    <Ellipse Width="12"
+                             Height="12"
+                             Margin="8,0,0,0"
+                             DockPanel.Dock="Right">
+                        <Ellipse.Style>
+                            <Style TargetType="Ellipse">
+                                <Setter Property="Fill"
+                                        Value="Red" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding LastArrivedOk}"
+                                                 Value="True">
+                                        <Setter Property="Fill"
+                                                Value="LimeGreen" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Ellipse.Style>
+                    </Ellipse>
+                </DockPanel>
+            </GroupBox>
+
+            <!-- Single Go To -->
+            <GroupBox Header="Go To and Wait"
+                      Margin="0,0,0,8">
+                <StackPanel Margin="8"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="X:"
+                               VerticalAlignment="Center" />
+                    <TextBox Width="80"
+                             Margin="6,0,12,0"
+                             Text="{Binding TargetX, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="Y:"
+                               VerticalAlignment="Center" />
+                    <TextBox Width="80"
+                             Margin="6,0,12,0"
+                             Text="{Binding TargetY, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="Timeout (ms):"
+                               VerticalAlignment="Center" />
+                    <TextBox Width="80"
+                             Margin="6,0,12,0"
+                             Text="{Binding PerStepTimeoutMs, UpdateSourceTrigger=PropertyChanged}" />
+                    <Button Content="Go"
+                            Command="{Binding GoToOnceCommand}"
+                            IsEnabled="{Binding IsConnected}" />
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Sequence Runner -->
+            <GroupBox Header="Sequence Runner"
+                      Margin="0,0,0,8">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="0"
+                               Text="Enter points (one per line:  x,y)" />
+                    <TextBox Grid.Row="1"
+                             Grid.Column="0"
+                             Margin="0,4,8,0"
+                             Height="80"
+                             AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"
+                             Text="{Binding SequencePointsText, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <StackPanel Grid.Row="1"
+                                Grid.Column="1"
+                                Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal"
+                                    Margin="0,0,0,8">
+                            <TextBlock Text="Timeout per step (ms):"
+                                       VerticalAlignment="Center" />
+                            <TextBox Width="80"
+                                     Margin="6,0,0,0"
+                                     Text="{Binding PerStepTimeoutMs, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Start"
+                                    Width="80"
+                                    Margin="0,0,8,0"
+                                    Command="{Binding RunSequenceCommand}"
+                                    IsEnabled="{Binding IsConnected}" />
+                            <Button Content="Cancel"
+                                    Width="80"
+                                    Command="{Binding CancelSequenceCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+
+            <!-- Jog Speed (your original group, unchanged) -->
+            <GroupBox Header="Jog Speed">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Speed:"
+                               VerticalAlignment="Center"
+                               Margin="0,0,8,0" />
+
+                    <Slider Grid.Column="1"
+                            Minimum="{Binding MinJogSpeed}"
+                            Maximum="{Binding MaxJogSpeed}"
+                            Value="{Binding JogSpeed, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            TickFrequency="{Binding JogTick}"
+                            IsSnapToTickEnabled="True"
+                            SmallChange="{Binding JogTick}"
+                            LargeChange="{Binding JogTick}"
+                            Width="220" />
+
+                    <TextBlock Grid.Column="2"
+                               Text="{Binding JogSpeed, StringFormat=F1}"
+                               Width="48"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               Margin="8,0" />
+
+                    <TextBlock Grid.Column="3"
+                               Text="units/s"
+                               VerticalAlignment="Center"
+                               Margin="4,0,0,0" />
+                </Grid>
+            </GroupBox>
+        </StackPanel>
+
+
+    </Grid>
+</Window>

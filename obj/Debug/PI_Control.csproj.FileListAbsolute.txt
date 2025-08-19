@@ -1,0 +1,17 @@
+D:\Dynamic\1. Work\1. Frame\6. DCM\1. Main code\PI_Control\obj\Debug\PI_Control.csproj.AssemblyReference.cache
+D:\Dynamic\1. Work\1. Frame\6. DCM\1. Main code\PI_Control\obj\Debug\App.g.cs
+D:\Dynamic\1. Work\1. Frame\6. DCM\1. Main code\PI_Control\obj\Debug\PI_Control_MarkupCompile.cache
+D:\Dynamic\1. Work\1. Frame\6. DCM\1. Main code\PI_Control\bin\Debug\PI_Control.exe.config
+D:\Dynamic\1. Work\1. Frame\6. DCM\1. Main code\PI_Control\bin\Debug\PI_Control.exe
+D:\Dynamic\1. Work\1. Frame\6. DCM\1. Main code\PI_Control\bin\Debug\PI_Control.pdb
+D:\Dynamic\1. Work\1. Frame\6. DCM\1. Main code\PI_Control\bin\Debug\ACS.SPiiPlusNET.dll
+D:\Dynamic\1. Work\1. Frame\6. DCM\1. Main code\PI_Control\obj\Debug\MainWindow.baml
+D:\Dynamic\1. Work\1. Frame\6. DCM\1. Main code\PI_Control\obj\Debug\MainWindow.g.cs
+D:\Dynamic\1. Work\1. Frame\6. DCM\1. Main code\PI_Control\obj\Debug\PI_Control.g.resources
+D:\Dynamic\1. Work\1. Frame\6. DCM\1. Main code\PI_Control\obj\Debug\PI_Control.Properties.Resources.resources
+D:\Dynamic\1. Work\1. Frame\6. DCM\1. Main code\PI_Control\obj\Debug\PI_Control.csproj.GenerateResource.cache
+D:\Dynamic\1. Work\1. Frame\6. DCM\1. Main code\PI_Control\obj\Debug\PI_Control.csproj.CoreCompileInputs.cache
+D:\Dynamic\1. Work\1. Frame\6. DCM\1. Main code\PI_Control\obj\Debug\PI_Control.csproj.Up2Date
+D:\Dynamic\1. Work\1. Frame\6. DCM\1. Main code\PI_Control\obj\Debug\PI_Control.exe
+D:\Dynamic\1. Work\1. Frame\6. DCM\1. Main code\PI_Control\obj\Debug\PI_Control.pdb
+D:\Dynamic\1. Work\1. Frame\6. DCM\1. Main code\PI_Control\obj\Debug\PI_Control.exe.config
